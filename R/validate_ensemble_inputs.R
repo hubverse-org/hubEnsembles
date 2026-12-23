@@ -34,9 +34,8 @@ validate_ensemble_inputs <- function(
 
   model_out_cols <- colnames(model_out_tbl)
 
-  non_task_cols <- c("model_id", "output_type", "output_type_id", "value")
   if (is.null(task_id_cols)) {
-    task_id_cols <- model_out_cols[!model_out_cols %in% non_task_cols]
+    task_id_cols <- hubUtils::subset_task_id_names(model_out_cols)
   } else if (!all(task_id_cols %in% model_out_cols)) {
     cli::cli_abort(c(
       "x" = "{.arg model_out_tbl} did not have all listed task id columns

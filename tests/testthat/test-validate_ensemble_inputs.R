@@ -167,3 +167,25 @@ test_that("validated model outputs is a model_out_tbl", {
   )[[1]]
   expect_s3_class(validated_outputs, "model_out_tbl")
 })
+
+test_that("NULL task_id_cols derives task ID columns excluding standard columns", {
+  validated <- validate_ensemble_inputs(
+    model_outputs,
+    task_id_cols = NULL,
+    valid_output_types = "quantile"
+  )
+  expect_equal(
+    validated$task_id_cols,
+    c("location", "horizon", "target", "target_date")
+  )
+
+  std_only <- model_outputs |>
+    dplyr::filter(location == "222") |>
+    dplyr::select(dplyr::all_of(unname(hubUtils::std_colnames)))
+  validated_std_only <- validate_ensemble_inputs(
+    std_only,
+    task_id_cols = NULL,
+    valid_output_types = "quantile"
+  )
+  expect_equal(validated_std_only$task_id_cols, character(0))
+})
