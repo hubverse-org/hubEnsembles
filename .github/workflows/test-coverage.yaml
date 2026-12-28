@@ -24,12 +24,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05  #v2.14.0
+      - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a  #v2.14.1
         with:
           use-public-rspm: true
           extra-repositories: https://hubverse-org.r-universe.dev
 
-      - uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05  #v2.14.0
+      - uses: r-lib/actions/setup-r-dependencies@1e03434f9fdf4224c0fdecbfa86c12cc9505979a  #v2.14.1
         with:
           extra-packages: any::covr, any::xml2
           needs: coverage
@@ -50,7 +50,7 @@ jobs:
         # fail. In hubverse repositories, Dependabot PRs only update GitHub
         # Actions and do not change coverage.
         if: github.event.pull_request.user.login != 'dependabot[bot]'
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5  #v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32  #v7.2.0
         with:
           use_oidc: true
           # Note that PRs from forks get no OIDC token either. The action
